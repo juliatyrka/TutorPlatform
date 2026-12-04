@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+
+    <!-- Nagłówek Panelu Nauczyciela -->
+    <div class="bg-emerald-800 text-white p-6 rounded-xl shadow-md flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-extrabold">👨‍🏫 Panel Nauczyciela: dr Anna Nowak (ID: 2)</h1>
+            <p class="text-emerald-200 text-sm mt-1">Zarządzaj swoją ofertą lekcji, ustalaj cennik, czas trwania, deklaruj godziny dostępności i zatwierdzaj zajęcia.</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- TUTAJ: LEWA KOLUMNA (lg:col-span-1 space-y-6) -->
+        <div class="lg:col-span-1 space-y-6">
+
+            <!-- ====================================================== -->
+            <!-- WIDŻET 1: Definiowanie Typu Lekcji, Cennika i Czasu   -->
+            <!-- ====================================================== -->
+            <div class="bg-white p-6 rounded-lg shadow-md border">
+                <h2 class="text-lg font-bold text-emerald-700 mb-4 flex items-center gap-2">
+                    <span>🏷️</span> Dodaj Typ Lekcji & Cennik
+                </h2>
+                <form hx-post="/views/teachers/offers"
+                      hx-target="#teacher-offers-widget"
+                      class="space-y-3">
+
+                    <input type="hidden" name="teacher_id" value="2">
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Nazwa Lekcji / Poziom</label>
+                        <input type="text" name="title" placeholder="np. Matura Podstawowa" required class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Cena (PLN)</label>
+                            <input type="number" name="price" value="80" required class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Czas trwania</label>
+                            <select name="duration_minutes" class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="45">45 min</option>
+                                <option value="60" selected>60 min (1h)</option>
+                                <option value="90">90 min (1.5h)</option>
+                                <option value="120">120 min (2h)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Opis / Zakres materiału</label>
+                        <textarea name="description" placeholder="np. Powtórka z funkcji i geometrii analitycznej." rows="2" class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-md text-sm transition shadow">
+                        Dodaj do oferty
+                    </button>
+                </form>
+            </div>
+
+            <!-- WIDŻET 2: Deklarowanie Dostępności -->
+            <div class="bg-white p-6 rounded-lg shadow-md border">
+                <h2 class="text-lg font-bold text-emerald-700 mb-4 flex items-center gap-2">
+                    <span>⏰</span> Zadeklaruj Godziny Dostępności
+                </h2>
+                <form hx-post="/views/teachers/availability"
+                      hx-target="#availability-status"
+                      class="space-y-3">
+
+                    <input type="hidden" name="teacher_id" value="2">
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Godzina Od</label>
+                            <input type="time" name="start_time" value="10:00" required class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Godzina Do</label>
+                            <input type="time" name="end_time" value="16:00" required class="w-full px-3 py-2 border rounded-md text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-md text-sm transition shadow">
+                        Zapisz dostępność
+                    </button>
+                </form>
+                <div id="availability-status" class="mt-2 text-xs"></div>
+            </div>
+
+            <!-- Widok Oferty i Cennika Nauczyciela -->
+            <div class="bg-white p-6 rounded-lg shadow-md border">
+                <h2 class="text-lg font-bold text-gray-800 mb-3">Moje Typy Lekcji</h2>
+                <div id="teacher-offers-widget" hx-get="/views/teachers/offers/2" hx-trigger="load">
+                    <p class="text-xs text-gray-500">Ładowanie oferty...</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PRAWA KOLUMNA: Zajęcia i Opinie -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-md border">
+                <h2 class="text-xl font-bold text-emerald-700 mb-4 flex items-center gap-2">
+                    <span>📋</span> Nadchodzące Zajęcia
+                </h2>
+                <div id="teacher-schedule" hx-get="/views/schedule/teacher/2" hx-trigger="load">
+                    <p class="text-gray-500 text-center py-4 text-sm">Ładowanie grafiku...</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md border">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <span>⭐</span> Opinie od Uczniów
+                </h2>
+                <div id="teacher-reviews-list" hx-get="/views/teachers/reviews-list/2" hx-trigger="load, reloadReviews from:body">
+                    <p class="text-gray-500 text-center py-4 text-sm">Ładowanie opinii...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title | default("TutorPlatform") }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans min-h-screen flex flex-col">
+
+    <nav class="bg-indigo-950 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+        <a href="/" class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+            <span>🎓</span> TutorPlatform
+        </a>
+
+        <div class="flex items-center gap-4 text-sm">
+            {% if user %}
+                {% if user.role == 'student' %}
+                    <a href="/student-panel" class="hover:text-indigo-300 font-medium">Panel Ucznia</a>
+                    <a href="/wallet-view" class="hover:text-indigo-300 font-medium">Portfel</a>
+                {% elif user.role == 'teacher' %}
+                    <a href="/teacher-panel" class="hover:text-emerald-300 font-medium">Panel Nauczyciela</a>
+                {% endif %}
+
+                <span class="bg-indigo-800 px-3 py-1 rounded-full text-xs font-semibold border border-indigo-700">
+                    {{ user.full_name }} ({{ 'Uczeń' if user.role == 'student' else 'Nauczyciel' }})
+                </span>
+
+                <a href="/auth/logout" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded text-xs font-bold transition">
+                    Wyloguj
+                </a>
+            {% else %}
+                <a href="/login" class="hover:text-indigo-300 font-semibold">Zaloguj się</a>
+                <a href="/register" class="bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded font-semibold transition">
+                    Rejestracja
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-4 text-center text-sm">
+        TutorPlatform &copy; 2026 - Julia Tyrka
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Sekrety i konfiguracja lokalna
+.env
+.env.*
+!.env.example
+
+# Docker / dane bazy
+pgdata/
+postgres_data/
+db_data/
+*.sql.bak
+
+# IDE i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logi
+*.log
