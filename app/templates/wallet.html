@@ -3,16 +3,15 @@
 {% block content %}
 <div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
     <h2 class="text-2xl font-bold text-indigo-600 mb-6 flex items-center gap-2">
-        <span>💳</span> Portfel Ucznia (Jan Kowalski - ID: 1)
+        <span>💳</span> Portfel Ucznia ({{ user.full_name.split()[0] }})
     </h2>
 
     <!-- Kafelek z aktualnym saldem (odświeżany dynamicznie przez HTMX) -->
     <div id="wallet-balance" 
-         hx-get="/views/wallet/balance/1" 
-         hx-trigger="load" 
-         class="bg-indigo-50 border border-indigo-200 rounded-lg p-6 text-center mb-6">
-        <span class="text-sm text-indigo-700 font-medium uppercase">Aktualne Saldo</span>
-        <div class="text-4xl font-extrabold text-indigo-900 mt-2">Ładowanie...</div>
+     hx-get="/views/wallet/balance/{{ user.id }}"
+     hx-trigger="load"
+     hx-swap="outerHTML"
+     class="bg-indigo-50 border border-indigo-200 rounded-lg p-6 text-center mb-6">
     </div>
 
     <!-- Formularz doładowania konta wysyłany asynchronicznie przez HTMX -->
@@ -21,7 +20,7 @@
           hx-swap="outerHTML" 
           class="space-y-4">
         
-        <input type="hidden" name="user_id" value="1">
+        <input type="hidden" name="user_id" value="{{ user.id }}">
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Kwota doładowania (PLN)</label>
