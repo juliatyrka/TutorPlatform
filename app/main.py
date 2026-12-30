@@ -302,7 +302,7 @@ async def get_wallet_balance_html(request: Request, user_id: int):
 
 
 @app.post("/views/wallet/topup", response_class=HTMLResponse)
-async def topup_wallet_html(request: Request, user_id: int = Form(...), amount: float = Form(...), payment_method: str = Form(...)):
+async def topup_wallet_html(request: Request, user_id: int = Form(...), amount: float = Form(..., gt=0, allow_inf_nan=False), payment_method: str = Form(...)):
     await event_repo.append_event(
         aggregate_id=user_id, aggregate_type="WALLET", event_type="WALLET_TOPUP", payload={"amount": amount, "payment_method": payment_method}
     )

@@ -1,3 +1,13 @@
+-- 0. Tabela użytkowników (musi istnieć przed modelami odczytu)
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('student', 'teacher')),
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- 1. Tabela zdarzeń (Event Store)
 CREATE TABLE IF NOT EXISTS events (
     id SERIAL PRIMARY KEY,
@@ -53,6 +63,9 @@ DECLARE
 BEGIN
     IF NEW.aggregate_type = 'WALLET' THEN
         v_amount := (NEW.payload->>'amount')::NUMERIC;
+        IF v_amount <= 0 THEN
+            RAISE EXCEPTION 'Kwota operacji na portfelu musi być większa od 0';
+        END IF;
         IF NEW.event_type = 'WALLET_TOPUP' THEN
             INSERT INTO read_model_wallets (user_id, balance, last_updated)
             VALUES (NEW.aggregate_id, v_amount, CURRENT_TIMESTAMP)

@@ -144,24 +144,9 @@ SECRET_KEY=zmien_na_losowy_dlugi_ciag
 
 ### 4. Schemat bazy
 
-Plik `schema.sql` odwołuje się do tabeli `users`, której sam nie tworzy. Utwórz ją przed załadowaniem schematu:
-
-```sql
-CREATE TABLE IF NOT EXISTS users (
-    id SERIAL PRIMARY KEY,
-    full_name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    role VARCHAR(20) NOT NULL CHECK (role IN ('student', 'teacher')),
-    password_hash TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-Następnie:
+`schema.sql` tworzy wszystkie tabele (także `users`) i wyzwalacze:
 
 ```bash
-# najpierw tabela users (zapisz powyższy SQL np. jako users.sql)
-docker exec -i tutorplatform-db psql -U admin -d tutorplatform < users.sql
 docker exec -i tutorplatform-db psql -U admin -d tutorplatform < schema.sql
 ```
 
@@ -232,7 +217,6 @@ Prosty router intencji oparty na słowach kluczowych (bez zewnętrznego LLM):
 
 ## ⚠️ Znane ograniczenia i pomysły na rozwój
 
-- Brak tabeli `users` w `schema.sql` (patrz krok 4)
 - Domyślny `SECRET_KEY` w kodzie jest tylko awaryjny, w każdym środowisku ustaw własny
 - Endpointy REST oraz `/views/*` nie sprawdzają sesji ani uprawnień (np. `user_id` pochodzi z formularza), wymagałoby to podpięcia `get_current_user`
 - Część treści użytkownika (np. nazwy lekcji, opisy, opinie, notatki ucznia) jest wstawiana do HTML bez escapowania, warto użyć `html.escape` lub szablonów Jinja2
@@ -246,4 +230,4 @@ Prosty router intencji oparty na słowach kluczowych (bez zewnętrznego LLM):
 
 ## 👤 Autor
 
-TutorPlatform © 2026 – Julia Tyrka
+TutorPlatform | Julia Tyrka
