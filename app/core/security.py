@@ -6,7 +6,7 @@ from fastapi import Request
 from app.core.config import settings
 from app.db.session import db
 
-SECRET_KEY = getattr(settings, "SECRET_KEY", "tutorplatform-super-secret-key-2026")
+SECRET_KEY = settings.SECRET_KEY
 #Przy każdym żądaniu serwer przelicza podpis kluczem SECRET_KEY
 
 

@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     POSTGRES_HOST: str
     POSTGRES_PORT: int
     POSTGRES_DB: str
+    SECRET_KEY: str
 
     @property
     def DATABASE_URL(self) -> str:
